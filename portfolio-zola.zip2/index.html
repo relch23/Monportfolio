@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relch Béni Zola · Portfolio</title>
+<meta name="description" content="Portfolio de Relch Béni Zola, étudiant en L3 génie logiciel au CIRAS. développement logiciel, web, Python, réseaux : projets et 6 certifications.">
+<meta name="theme-color" content="#0A0C0E">
+<meta property="og:title" content="Relch Béni Zola · Portfolio">
+<meta property="og:description" content="Étudiant en L3 génie logiciel au CIRAS. développement logiciel, web, Python, réseaux.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0C0E'/%3E%3Crect x='6' y='9' width='20' height='3' fill='%23B8A783'/%3E%3Crect x='6' y='15' width='14' height='3' fill='%23ECEAE4'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23ECEAE4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#B8A783}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#0A0C0E;color:#ECEAE4;font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.8}
+button{font-family:inherit}
+img{max-width:100%}
+::selection{background:#3A3626;color:#fff}
+button:focus-visible,a:focus-visible{outline:2px solid #ECEAE4;outline-offset:3px}
+.row{transition:opacity .2s ease}
+.row:hover{opacity:.85}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes blink{0%,45%{opacity:1}50%,100%{opacity:0}}
+.caret{display:inline-block;width:2px;height:1em;margin-left:4px;background:currentColor;vertical-align:-0.12em;animation:blink 1s steps(1) infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,191,154,.55)}70%,100%{box-shadow:0 0 0 10px rgba(95,191,154,0)}}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5FBF9A;animation:pulse 1.9s ease-out infinite}
+@supports (animation-timeline: view()){
+.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+}
+@media (max-width: 720px){
+html{scroll-padding-top:56px}
+.hdr{flex-wrap:nowrap !important;gap:0 22px !important;padding:4px 16px !important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hdr::-webkit-scrollbar{display:none}
+.hdr>*{flex:none !important}
+.hdr nav{flex-wrap:nowrap !important;gap:0 22px !important}
+.hdr nav a{padding:14px 0 !important;font-size:11px !important;white-space:nowrap}
+.hdr .logo-text,.hdr .hdr-spacer{display:none !important}
+[style*="padding: 88px 32px 72px"]{padding:48px 20px 48px !important;min-height:0 !important}
+[style*="padding: 104px 32px"]{padding-top:64px !important;padding-bottom:64px !important;padding-left:20px !important;padding-right:20px !important}
+[style*="padding: 16px 32px"],[style*="padding: 18px 32px"]{padding-left:20px !important;padding-right:20px !important}
+[style*="padding: 28px"]{padding:22px !important}
+[style*="padding: 32px;"]{padding:24px !important}
+}
+@media (prefers-reduced-motion: reduce){
+.rise,.caret,.dot,.reveal{animation:none}
+.row{transition:none}
+html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header style="position: sticky; top: 0; z-index: 30; width: 100%; background: rgba(10,12,14,0.94); border-bottom: 1px solid #20262A">
+<div class="hdr" style="width: 100%; max-width: 1280px; margin: 0 auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 40px">
+<a href="#accueil" aria-label="Accueil" style="display: flex; align-items: center; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 3px"><i style="display: block; width: 20px; height: 3px; background: var(--accent)"></i><i style="display: block; width: 14px; height: 3px; background: #ECEAE4"></i><i style="display: block; width: 20px; height: 3px; background: #ECEAE4"></i></span>
+<span class="logo-text" style="font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.25; text-transform: uppercase">Relch Béni<br>Zola</span>
+</a>
+<nav id="navLeft" aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 4px 30px"></nav>
+<div class="hdr-spacer" style="flex: 1 1 0; min-width: 0"></div>
+<nav id="navRight" aria-label="Contact" style="display: flex; flex-wrap: wrap; gap: 4px 30px"></nav>
+</div>
+</header>
+
+<main>
+
+<!-- ACCUEIL -->
+<section id="accueil" style="position: relative; overflow: hidden; width: 100%; background: #0A0C0E; border-bottom: 1px solid #1D2327">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #0A0C0E 0%, rgba(10,12,14,0.6) 52%, rgba(10,12,14,0.1) 100%), repeating-radial-gradient(ellipse 90% 140% at 85% 115%, rgba(255,255,255,0.06) 0 1px, transparent 1px 46px), repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 64px), radial-gradient(ellipse at 80% 30%, #1B2227 0%, #0A0C0E 72%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 16%; width: 4px; height: 220px; background: var(--accent); opacity: 0.6"></div>
+
+<div style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 88px 32px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px 64px; min-height: 560px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<div class="rise" style="display: flex; align-items: center; gap: 14px">
+<span style="display: block; width: 32px; height: 1px; background: var(--accent)"></span>
+<span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; color: var(--accent)">Licence 3 · Génie logiciel · CIRAS</span>
+</div>
+<h1 class="rise" style="animation-delay: 0.1s; margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(46px, 8.4vw, 112px); line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance">Relch Béni Zola</h1>
+<div class="rise" style="animation-delay: 0.2s; min-height: 1.5em; font-size: clamp(18px, 2.2vw, 24px); color: #D5D2CA"><span style="color: #6F7780">&gt; </span><span id="role">Développeur Python</span><span class="caret"></span></div>
+<p class="rise" style="animation-delay: 0.3s; margin: 0; max-width: 560px; font-size: 18px; color: #9097A0">Étudiant en L3 génie logiciel au Centre de formation en informatique du CIRAS. Programmation, développement web, réseaux et nouvelles technologies : six certifications obtenues en 2026, et des applications que j'ai conçues moi-même.</p>
+<div class="rise" style="animation-delay: 0.4s; display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
+<a href="#projets" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; background: #ECEAE4; color: #0A0C0E; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 2px">Voir mes projets</a>
+<a href="cv/Relch-Beni-Zola-CV.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 1px solid #4A545B; color: #ECEAE4; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 2px">Mon CV</a>
+<a href="https://wa.me/242066911466?text=Bonjour%20Relch%20B%C3%A9ni%2C%20j%27ai%20vu%20votre%20portfolio." target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 1px solid #4A545B; color: #ECEAE4; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 2px">WhatsApp</a>
+</div>
+</div>
+
+<div class="rise" style="animation-delay: 0.35s; flex: 0 1 390px; min-width: 0; background: rgba(18,22,25,0.94); border: 1px solid #2A3237; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px">
+<div style="font-family: 'Outfit', sans-serif; font-size: 46px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums"><span id="heroNum">01</span><span style="font-size: 16px; color: #6F7780; font-weight: 400"> / 04</span></div>
+<div style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6F7780">Projet à la une</div>
+</div>
+<div id="heroKind" style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 500"></div>
+<div id="heroTitle" style="font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 600; line-height: 1.15; min-height: 64px"></div>
+<p id="heroLead" style="margin: 0; font-size: 15px; color: #9097A0; min-height: 100px"></p>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid #242B30">
+<a href="#projets" style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500">Voir le projet →</a>
+<div style="display: flex; align-items: center; gap: 14px">
+<div id="heroDots" aria-hidden="true" style="display: flex; gap: 5px"></div>
+<button type="button" id="nextHero" aria-label="Projet suivant" style="cursor: pointer; width: 40px; height: 40px; background: transparent; color: #ECEAE4; border: 1px solid #4A545B; border-radius: 2px; font-size: 18px; line-height: 1">→</button>
+</div>
+</div>
+</div>
+</div>
+
+<div style="position: relative; width: 100%; border-top: 1px solid #1D2327">
+<div style="width: 100%; max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6F7780">
+<span>© 2026 Relch Béni Zola</span>
+<span style="display: inline-flex; align-items: center; gap: 10px"><span class="dot"></span>Ouvert aux opportunités</span>
+<a href="#certifications">6 certificats consultables</a>
+</div>
+</div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos" style="position: relative; overflow: hidden; width: 100%; background: #0E1114; border-bottom: 1px solid #1D2327">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(14,17,20,0) 40%, #0E1114 100%), repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 120px)"></div>
+<div class="reveal" style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 48px 88px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6F7780">Licence 3 · 2026</div>
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance">Qui je suis</h2>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-size: 19px; color: #C9C6BE; max-width: 640px">Je m'appelle Relch Béni Zola, étudiant en troisième année de génie logiciel au Centre de formation en informatique du CIRAS. J'aime comprendre comment les choses fonctionnent, du programme Python jusqu'au réseau qui le fait circuler.</p>
+<p style="margin: 0; font-size: 17px; color: #9097A0; max-width: 640px">Cette année, j'ai validé des parcours en programmation Python, en réseaux (CCNA), en intelligence artificielle et en analyse de données, en plus de ma formation en génie logiciel. J'aime transformer une idée en outil utile : un détecteur de Wi-Fi, une plateforme de notes, un assistant de révision.</p>
+<a href="cv/Relch-Beni-Zola-CV.pdf" target="_blank" rel="noopener" style="align-self: flex-start; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--accent)">Voir mon CV (PDF) →</a>
+<div style="display: flex; flex-wrap: wrap; gap: 0; margin-top: 16px; border-top: 1px solid #242B30">
+<div style="flex: 1 1 180px; min-width: 0; padding: 24px 24px 8px 0; display: flex; flex-direction: column; gap: 4px"><div id="count6" style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 56px; line-height: 1; font-variant-numeric: tabular-nums">6</div><div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #6F7780">certifications en 2026</div></div>
+<div style="flex: 1 1 180px; min-width: 0; padding: 24px 24px 8px 0; display: flex; flex-direction: column; gap: 4px"><div id="count4" style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 56px; line-height: 1; font-variant-numeric: tabular-nums">4</div><div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #6F7780">domaines : logiciel, web, réseaux, IA</div></div>
+<div style="flex: 1 1 180px; min-width: 0; padding: 24px 24px 8px 0; display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 56px; line-height: 1">L3</div><div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #6F7780">génie logiciel, CIRAS</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="competences" style="position: relative; overflow: hidden; width: 100%; background: #0A0C0E; border-bottom: 1px solid #1D2327">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #0A0C0E 0%, rgba(10,12,14,0.5) 60%, rgba(10,12,14,0.85) 100%), repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 56px)"></div>
+<div aria-hidden="true" style="position: absolute; right: -18%; top: -30%; width: 75%; height: 160%; border-radius: 50%; border: 1px solid rgba(255,255,255,0.06)"></div>
+<div aria-hidden="true" style="position: absolute; right: -8%; top: -10%; width: 55%; height: 120%; border-radius: 50%; border: 1px solid rgba(255,255,255,0.05)"></div>
+<div class="reveal" style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 56px 96px; align-items: flex-start">
+<div id="skills" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column"></div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6F7780">Depuis 2026</div>
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(44px, 6.4vw, 84px); line-height: 1; letter-spacing: -0.03em">Ce que<br>je fais</h2>
+<div style="padding-left: 20px; border-left: 1px solid var(--accent); display: flex; flex-direction: column; gap: 6px; min-height: 110px">
+<div id="skillTitle" style="font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 600"></div>
+<p id="skillDetail" style="margin: 0; font-size: 16px; color: #9097A0"></p>
+</div>
+<a href="#projets" style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--accent)">Voir mes projets →</a>
+</div>
+</div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets" style="position: relative; overflow: hidden; width: 100%; background: #0C0F11; border-bottom: 1px solid #1D2327">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(12,15,17,0.2) 0%, #0C0F11 95%), repeating-conic-gradient(from -42deg at 62% 118%, rgba(255,255,255,0.055) 0 0.5deg, transparent 0.5deg 5deg)"></div>
+<div class="reveal" style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 104px 32px 88px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px">
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.025em">Projets</h2>
+<div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6F7780">4 réalisations · Python et web</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px 56px; align-items: flex-start">
+<div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 18px">
+<div id="pjNum" style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(88px, 11vw, 150px); line-height: 0.85; letter-spacing: -0.04em; color: rgba(236,234,228,0.1); font-variant-numeric: tabular-nums">01</div>
+<span aria-hidden="true" style="display: block; width: 1px; height: 120px; background: var(--accent); opacity: 0.7; margin-left: 6px"></span>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<div id="pjKind" style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; color: var(--accent)"></div>
+<span id="pjStatus" hidden style="padding: 2px 10px; border: 1px solid #4A545B; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #C9C6BE">En cours</span>
+</div>
+<h3 id="pjTitle" style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: clamp(30px, 4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance"></h3>
+<p id="pjLead" style="margin: 0; max-width: 620px; font-size: 18px; color: #C9C6BE"></p>
+<div id="pjPoints" style="display: flex; flex-direction: column; gap: 10px; max-width: 620px; padding-top: 6px"></div>
+<div id="pjTags" style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px"></div>
+</div>
+<div id="pjList" style="flex: 1 1 280px; min-width: 0; max-width: 360px; display: flex; flex-direction: column"></div>
+</div>
+<p style="margin: 0; font-size: 15px; color: #6F7780">J'ai aussi réalisé plusieurs autres sites web.</p>
+</div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" style="position: relative; overflow: hidden; width: 100%; background: #0A0C0E; border-bottom: 1px solid #1D2327">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 70% 50%, rgba(10,12,14,0) 0%, #0A0C0E 75%), repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 90px), repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 90px)"></div>
+<div class="reveal" style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px">
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.025em">Certifications</h2>
+<div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6F7780">6 certificats · juillet à août 2026</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start">
+<div id="ceList" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column"></div>
+<div style="flex: 1 1 340px; min-width: 0; background: rgba(18,22,25,0.94); border: 1px solid #2A3237; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<div id="ceNum" style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 56px; line-height: 1; color: rgba(236,234,228,0.14); font-variant-numeric: tabular-nums">01</div>
+<span id="ceDom" style="padding: 3px 12px; border: 1px solid #4A545B; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent)"></span>
+</div>
+<div id="ceTitle" style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; min-height: 70px"></div>
+<div style="display: flex; flex-direction: column; font-size: 15px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 12px 0; border-top: 1px solid #242B30"><span style="color: #6F7780">Délivré par</span><span id="ceOrg" style="text-align: right"></span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 12px 0; border-top: 1px solid #242B30"><span style="color: #6F7780">Date</span><span id="ceDate"></span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 12px 0; border-top: 1px solid #242B30; border-bottom: 1px solid #242B30"><span style="color: #6F7780">Identifiant</span><span id="ceId" style="font-variant-numeric: tabular-nums"></span></div>
+</div>
+<a id="ceHref" href="#" target="_blank" rel="noopener" style="display: inline-flex; align-self: flex-start; align-items: center; min-height: 48px; padding: 0 28px; background: #ECEAE4; color: #0A0C0E; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 2px">Vérifier le certificat →</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="position: relative; overflow: hidden; width: 100%; background: #0A0C0E">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 15% 110%, #1B2227 0%, rgba(10,12,14,0) 62%), repeating-radial-gradient(ellipse 80% 120% at 90% 120%, rgba(255,255,255,0.04) 0 1px, transparent 1px 50px)"></div>
+<div class="reveal" style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6F7780">Contact</div>
+<h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 76px); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance">Parlons de votre prochain projet.</h2>
+<p style="margin: 0; font-size: 18px; color: #9097A0; max-width: 480px">Stage, alternance, collaboration ou simple échange : je suis ouvert aux opportunités. Le plus rapide est de m'écrire sur WhatsApp.</p>
+<a href="cv/Relch-Beni-Zola-CV.pdf" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1px solid #4A545B; color: #ECEAE4; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 2px">Voir mon CV (PDF)</a>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="background: rgba(18,22,25,0.94); border: 1px solid #2A3237; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent)">WhatsApp</div>
+<div style="font-family: 'Outfit', sans-serif; font-size: 30px; font-weight: 600; overflow-wrap: anywhere">+242 06 691 14 66</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="https://wa.me/242066911466?text=Bonjour%20Relch%20B%C3%A9ni%2C%20j%27ai%20vu%20votre%20portfolio." target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #ECEAE4; color: #0A0C0E; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 2px">Écrire sur WhatsApp</a>
+<button type="button" id="copyPhone" data-copy="+242066911466" data-idle="Copier le numéro" style="cursor: pointer; min-height: 48px; padding: 0 20px; background: transparent; color: #ECEAE4; border: 1px solid #4A545B; border-radius: 2px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase">Copier le numéro</button>
+</div>
+</div>
+<div style="background: rgba(18,22,25,0.94); border: 1px solid #2A3237; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent)">E-mail</div>
+<div style="font-family: 'Outfit', sans-serif; font-size: 26px; font-weight: 600; overflow-wrap: anywhere">zolarelch@gmail.com</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="mailto:zolarelch@gmail.com" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1px solid #ECEAE4; color: #ECEAE4; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 2px">Écrire un e-mail</a>
+<button type="button" id="copyEmail" data-copy="zolarelch@gmail.com" data-idle="Copier l’adresse" style="cursor: pointer; min-height: 48px; padding: 0 20px; background: transparent; color: #ECEAE4; border: 1px solid #4A545B; border-radius: 2px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase">Copier l’adresse</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer style="width: 100%; background: #0A0C0E; border-top: 1px solid #1D2327">
+<div style="width: 100%; max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6F7780">
+<span>© 2026 Relch Béni Zola · CIRAS, génie logiciel L3</span>
+<a href="#accueil">Retour en haut ↑</a>
+</div>
+</footer>
+
+<script>
+(function () {
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+var reduce = false;
+try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+var projects = [
+{ n: '01', short: 'Détecteur Wi-Fi', kind: 'Python · Réseaux', title: 'Détecteur de réseaux Wi-Fi', lead: 'Une application qui scanne les réseaux Wi-Fi autour de moi, affiche leurs informations et mesure la puissance du signal de chacun.', points: ['Détecte les réseaux Wi-Fi environnants', 'Affiche les informations de chaque réseau', 'Mesure la puissance du signal'], tags: ['Python', 'Réseaux'], progress: false },
+{ n: '02', short: 'Gestion des notes', kind: 'Application web · Éducation', title: 'Plateforme de gestion des notes', lead: 'L’administrateur attribue les notes aux étudiants. Chaque étudiant se connecte pour consulter les siennes.', points: ['Espace administrateur pour attribuer les notes', 'Espace étudiant avec connexion personnelle', 'Demande de correction écrite à l’administrateur en cas d’erreur'], tags: ['Application web', 'Comptes utilisateurs'], progress: false },
+{ n: '03', short: 'Assistant de révision', kind: 'Python · Intelligence artificielle', title: 'Assistant de révision par PDF', lead: 'On lui envoie un cours en PDF : il en fait un résumé, génère des quiz pour s’entraîner et répond aux questions sur le document.', points: ['Résumé du PDF envoyé', 'Quiz pour s’entraîner', 'Discussion sur les questions liées au cours'], tags: ['Python', 'IA', 'PDF'], progress: false },
+{ n: '04', short: 'Boutique en ligne', kind: 'Site web · E-commerce', title: 'Boutique de vêtements en ligne', lead: 'Un site de vente de vêtements, actuellement en cours de développement.', points: ['Site de vente en ligne', 'En cours de développement'], tags: ['Site web', 'Vente en ligne'], progress: true }
+];
+var skills = [
+{ t: 'Programmation Python', d: 'Deux parcours Python Essentials validés en 2026, mis en pratique dans mes applications.' },
+{ t: 'Développement web', d: 'Plusieurs sites web réalisés, dont une boutique de vêtements en cours de développement.' },
+{ t: 'Applications web avec comptes', d: 'Une plateforme avec espace administrateur et espace étudiant : notes, connexion et demandes de correction.' },
+{ t: 'Génie logiciel', d: 'Licence 3 au CIRAS : programmation web backend, applications mobiles, programmation fonctionnelle, mathématiques pour l’informatique.' },
+{ t: 'Méthodes de travail', d: 'Autonomie, esprit d’équipe, développement agile et adaptabilité aux changements technologiques.' },
+{ t: 'Intelligence artificielle', d: 'Certificat Introduction to Modern AI, et un assistant qui résume un PDF, fait des quiz et répond aux questions.' },
+{ t: 'Réseaux (CCNA)', d: 'CCNA : Présentation des réseaux, délivré par CFI-CIRAS avec Cisco Networking Academy en juillet 2026.' },
+{ t: 'Analyse de réseaux Wi-Fi', d: 'Un détecteur qui liste les réseaux proches et mesure la puissance de leur signal.' }
+];
+var certs = [
+{ t: 'CCNA : Présentation des réseaux', dom: 'Réseaux', org: 'CFI-CIRAS · Cisco Networking Academy', date: '30 juillet 2026', id: 'bd1947ca', href: 'certs/ccna-introduction-networks.pdf' },
+{ t: 'Introduction to Modern AI', dom: 'IA', org: 'Cisco Networking Academy', date: '20 août 2026', id: 'e47dc974', href: 'certs/introduction-modern-ai.pdf' },
+{ t: 'Data Analytics Essentials', dom: 'Data', org: 'Cisco Networking Academy', date: '21 août 2026', id: 'a7db6c3e', href: 'certs/data-analytics-essentials.pdf' },
+{ t: 'Data Science Essentials with Python', dom: 'Data', org: 'Cisco Networking Academy', date: '21 août 2026', id: '7002037d', href: 'certs/data-science-essentials-python.pdf' },
+{ t: 'Python Essentials 1', dom: 'Python', org: 'Cisco Networking Academy', date: '30 août 2026', id: '21e5a7e7', href: 'certs/python-essentials-1.pdf' },
+{ t: 'Python Essentials 2', dom: 'Python', org: 'Cisco Networking Academy', date: '30 août 2026', id: '136cdd30', href: 'certs/python-essentials-2.pdf' }
+];
+var roles = ['Développeur Python', 'Développeur web et logiciel', 'Curieux des réseaux', 'Étudiant en génie logiciel'];
+
+var st = { hero: 0, sk: 0, pj: 0, ce: 0, active: 'accueil' };
+
+/* Navigation */
+function renderNav() {
+var item = function (id, label) {
+var on = st.active === id;
+return '<a href="#' + id + '"' + (on ? ' data-on="1"' : '') + ' style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:6px 0;border-bottom:1px solid ' + (on ? 'var(--accent)' : 'transparent') + ';color:' + (on ? '#FFFFFF' : '#9097A0') + '">' + label + '</a>';
+};
+$('navLeft').innerHTML = item('projets', 'Projets') + item('competences', 'Compétences') + item('certifications', 'Certifications');
+$('navRight').innerHTML = item('apropos', 'À propos') + item('contact', 'Contact');
+centerActive();
+}
+function centerActive() {
+try {
+if (!window.matchMedia('(max-width: 720px)').matches) return;
+var h = document.querySelector('.hdr');
+var a = document.querySelector('#navLeft a[data-on], #navRight a[data-on]');
+if (!h || !a) return;
+var left = a.getBoundingClientRect().left - h.getBoundingClientRect().left + h.scrollLeft - (h.clientWidth - a.offsetWidth) / 2;
+h.scrollTo({ left: left, behavior: 'smooth' });
+} catch (e) {}
+}
+
+/* Projet à la une */
+function renderHero() {
+var p = projects[st.hero];
+$('heroNum').textContent = p.n;
+$('heroKind').textContent = p.kind;
+$('heroTitle').textContent = p.title;
+$('heroLead').textContent = p.lead;
+$('heroDots').innerHTML = projects.map(function (x, i) {
+return '<span style="display:block;height:3px;transition:width .3s ease;width:' + (i === st.hero ? 24 : 8) + 'px;background:' + (i === st.hero ? 'var(--accent)' : '#2F383E') + '"></span>';
+}).join('');
+}
+
+/* Compétences */
+function renderSkills() {
+$('skills').innerHTML = skills.map(function (x, i) {
+var on = i === st.sk;
+return '<button type="button" class="row" data-i="' + i + '" style="cursor:pointer;display:flex;align-items:baseline;gap:26px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #1F262A;padding:15px 0 15px ' + (on ? 14 : 0) + 'px;font-size:19px;transition:padding-left .25s ease,color .2s ease;color:' + (on ? '#FFFFFF' : '#8A9199') + '"><span style="flex:none;width:28px;font-size:13px;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:' + (on ? 'var(--accent)' : '#59616A') + '">' + pad(i + 1) + '</span><span>' + x.t + '</span></button>';
+}).join('');
+$('skillTitle').textContent = skills[st.sk].t;
+$('skillDetail').textContent = skills[st.sk].d;
+}
+
+/* Projets */
+function renderProjects() {
+var p = projects[st.pj];
+$('pjNum').textContent = p.n;
+$('pjKind').textContent = p.kind;
+$('pjStatus').hidden = !p.progress;
+$('pjTitle').textContent = p.title;
+$('pjLead').textContent = p.lead;
+$('pjPoints').innerHTML = p.points.map(function (t) {
+return '<div style="display:flex;gap:14px;align-items:baseline;font-size:15px;color:#9097A0"><span aria-hidden="true" style="flex:none;display:block;width:14px;height:1px;background:var(--accent);transform:translateY(-4px)"></span><span>' + t + '</span></div>';
+}).join('');
+$('pjTags').innerHTML = p.tags.map(function (t) {
+return '<span style="padding:4px 12px;border:1px solid #2A3237;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9097A0">' + t + '</span>';
+}).join('');
+$('pjList').innerHTML = projects.map(function (x, i) {
+var on = i === st.pj;
+return '<button type="button" class="row" data-i="' + i + '" style="cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:none;padding:14px 0"><span style="flex:none;width:28px;font-family:Outfit,sans-serif;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums;color:' + (on ? 'var(--accent)' : '#59616A') + '">' + x.n + '</span><span style="flex:none;font-size:14px;color:' + (on ? '#FFFFFF' : '#8A9199') + '">' + x.short + '</span><span aria-hidden="true" style="flex:1 1 24px;min-width:24px;height:1px;transition:background .25s ease;background:' + (on ? 'var(--accent)' : '#20272C') + '"></span></button>';
+}).join('');
+}
+
+/* Certifications */
+function renderCerts() {
+var c = certs[st.ce];
+$('ceList').innerHTML = certs.map(function (x, i) {
+var on = i === st.ce;
+return '<div style="display:flex;align-items:center;gap:16px;border-bottom:1px solid #1F262A"><button type="button" class="row" data-i="' + i + '" style="cursor:pointer;flex:1 1 0;min-width:0;display:flex;align-items:baseline;gap:22px;text-align:left;background:none;border:none;padding:15px 0;font-size:18px;transition:color .2s ease;color:' + (on ? '#FFFFFF' : '#8A9199') + '"><span style="flex:none;width:28px;font-size:13px;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:' + (on ? 'var(--accent)' : '#59616A') + '">' + pad(i + 1) + '</span><span>' + x.t + '</span></button><a href="' + x.href + '" target="_blank" rel="noopener" style="flex:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--accent)">Vérifier ↗</a></div>';
+}).join('');
+$('ceNum').textContent = pad(st.ce + 1);
+$('ceTitle').textContent = c.t;
+$('ceDom').textContent = c.dom;
+$('ceOrg').textContent = c.org;
+$('ceDate').textContent = c.date;
+$('ceId').textContent = c.id;
+$('ceHref').setAttribute('href', c.href);
+}
+
+/* Clics et survols */
+$('nextHero').addEventListener('click', function () { st.hero = (st.hero + 1) % projects.length; renderHero(); });
+function bindList(id, key, render, hover) {
+var el = $(id);
+var pick = function (e) {
+var b = e.target.closest('button[data-i]');
+if (!b || !el.contains(b)) return;
+var i = Number(b.getAttribute('data-i'));
+if (st[key] !== i) { st[key] = i; render(); }
+};
+el.addEventListener('click', pick);
+if (hover) el.addEventListener('mouseover', pick);
+}
+bindList('skills', 'sk', renderSkills, true);
+bindList('pjList', 'pj', renderProjects, false);
+bindList('ceList', 'ce', renderCerts, true);
+
+/* Copier */
+['copyPhone', 'copyEmail'].forEach(function (id) {
+var b = $(id), timer;
+b.addEventListener('click', function () {
+var done = function (msg) {
+b.textContent = msg;
+clearTimeout(timer);
+timer = setTimeout(function () { b.textContent = b.getAttribute('data-idle'); }, 2200);
+};
+try {
+navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () { done('Copié ✓'); }, function () { done('Copie impossible'); });
+} catch (e) { done('Copie impossible'); }
+});
+});
+
+/* Section active dans le menu */
+try {
+var io = new IntersectionObserver(function (entries) {
+entries.forEach(function (e) {
+if (e.isIntersecting && st.active !== e.target.id) { st.active = e.target.id; renderNav(); }
+});
+}, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+['accueil', 'apropos', 'competences', 'projets', 'certifications', 'contact'].forEach(function (id) {
+var el = $(id); if (el) io.observe(el);
+});
+} catch (e) {}
+
+renderNav(); renderHero(); renderSkills(); renderProjects(); renderCerts();
+
+if (reduce) { $('count6').textContent = '6'; $('count4').textContent = '4'; return; }
+
+/* Texte qui s'écrit */
+var ri = 0, ci = 0, del = false;
+function type() {
+var word = roles[ri], delay = del ? 35 : 80;
+if (!del) { ci++; if (ci >= word.length) { ci = word.length; del = true; delay = 1600; } }
+else { ci--; if (ci <= 0) { ci = 0; del = false; ri = (ri + 1) % roles.length; delay = 350; } }
+$('role').textContent = word.slice(0, ci);
+setTimeout(type, delay);
+}
+type();
+
+/* Compteurs */
+var a = 0, b = 0;
+$('count6').textContent = '0'; $('count4').textContent = '0';
+(function count() {
+a = Math.min(a + 1, 6); b = Math.min(b + 1, 4);
+$('count6').textContent = a; $('count4').textContent = b;
+if (a < 6 || b < 4) setTimeout(count, 170);
+})();
+
+/* Projet à la une automatique */
+setInterval(function () { st.hero = (st.hero + 1) % projects.length; renderHero(); }, 5500);
+})();
+</script>
+</body>
+</html>
